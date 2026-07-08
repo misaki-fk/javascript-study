@@ -19,9 +19,11 @@
 
       function stroke() {
         pen.draw();
-        document.getElementById("color").textContent = pen.color;
-        document.getElementById("length").textContent = pen.length;
-      }
+        let pencil  = document.getElementById("pencil");
+        pencil.style.width = pen.length + "cm";
+        pencil.style.backgroundColor = pen.color;
+        pencil.textContent = "色=" + pen.color + " 長さ=" + pen.length;
+        }
 
       function pickR() {
         pen = penR;
@@ -39,8 +41,6 @@
     <button onclick="pickG()">緑を選ぶ</button>
     <button onclick="pickB()">青を選ぶ</button>
     <button onclick="stroke()">書く</button>
-    <p>
-      鉛筆の色は<span id="color"></span>、 長さは<span id="length"></span>cm
-    </p>
+    <p id="pencil" style="background-color: red; width: 5cm"></p>
   </body>
 </html>
